@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Приглашение</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 20px;
+    }
+    .box {
+      width: 100%;
+      max-width: 390px;
+      text-align: center;
+    }
+    .tap {
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.2s ease;
+    }
+    .tap:active {
+      transform: scale(0.98);
+    }
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
+    .note {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #666666;
+    }
+    .hide {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <!-- 1. Закрытый конверт -->
+    <div id="closed-envelope" class="tap" onclick="showOpen()">
+      <img src="IMG_0756.png" alt="Закрытый конверт" />
+      <p class="note">Нажми на конверт</p>
+    </div>
+
+    <!-- 2. Открытый конверт -->
+    <div id="open-envelope" class="tap hide" onclick="showInvite()">
+      <img src="IMG_0754.jpeg" alt="Открытый конверт" />
+      <p class="note">Нажми на лист</p>
+    </div>
+
+    <!-- 3. Приглашение -->
+    <div id="invite-card" class="hide">
+      <img src="IMG_6821.jpeg" alt="Приглашение" />
+    </div>
+  </div>
+
+  <script>
+    function showOpen() {
+      document.getElementById("closed-envelope").classList.add("hide");
+      document.getElementById("open-envelope").classList.remove("hide");
+    }
+    function showInvite() {
+      document.getElementById("open-envelope").classList.add("hide");
+      document.getElementById("invite-card").classList.remove("hide");
+    }
+  </script>
+</body>
+</html>
